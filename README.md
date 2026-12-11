@@ -1,7 +1,7 @@
 # Kollatz: source
 
 The source code of [Kollatz](https://play.google.com/store/apps/details?id=com.atomoutput.volkann),
-a generative MIDI sequencer for Android with its own voice, as released on Google Play.
+a generative groovebox for Android that can also drive MIDI gear, as released on Google Play.
 
 Each release is one commit here, tagged with its version (`v2.2.0` and on), holding the code
 that release was built from. The app is developed elsewhere, so this repository takes no

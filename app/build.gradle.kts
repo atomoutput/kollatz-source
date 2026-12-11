@@ -84,8 +84,8 @@ android {
         // Play accepts updates only at the current target: Android 16 (API 36) from
         // 2026-08-31. Each year this moves up one level; see docs/RELEASE.md.
         targetSdk = 36
-        versionCode = 40
-        versionName = "2.2.0"
+        versionCode = 41
+        versionName = "2.2.1"
 
         vectorDrawables {
             useSupportLibrary = true

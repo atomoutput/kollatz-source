@@ -11,7 +11,7 @@
       the two are separate settings in app/build.gradle.kts.
     -->
     <string name="app_name">Kollatz</string>
-    <string name="app_tagline">Generative MIDI sequencer</string>
+    <string name="app_tagline">Generative groovebox</string>
 
     <!-- Spoken by TalkBack over the splash, and the label on its click action. -->
     <string name="splash_skip">Skip intro</string>

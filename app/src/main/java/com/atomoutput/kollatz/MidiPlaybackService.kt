@@ -63,10 +63,10 @@ class MidiPlaybackService : Service() {
     private fun createNotificationChannel() {
         val channel = NotificationChannel(
             CHANNEL_ID,
-            "MIDI Playback",
+            "Playback",
             NotificationManager.IMPORTANCE_LOW
         ).apply {
-            description = "Keeps MIDI sequencer running in background"
+            description = "Keeps Kollatz playing in the background"
             setShowBadge(false)
         }
         val manager = getSystemService(NotificationManager::class.java)
@@ -90,7 +90,7 @@ class MidiPlaybackService : Service() {
 
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText("MIDI sequencer active")
+            .setContentText("Playing")
             .setSmallIcon(R.drawable.ic_notification)
             .setContentIntent(pendingOpen)
             .addAction(R.drawable.ic_notification_stop, "Stop", pendingStop)
