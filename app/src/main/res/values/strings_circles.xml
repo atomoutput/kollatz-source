@@ -1,0 +1,4 @@
+<resources>
+    <string name="ring_generated">%1$s writes these notes. Set notes to manual to draw.</string>
+    <string name="ring_editor">Circular sequence editor</string>
+</resources>

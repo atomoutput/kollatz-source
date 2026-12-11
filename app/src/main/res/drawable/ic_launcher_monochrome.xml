@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The themed-icon layer, for launchers that tint every icon to the wallpaper palette.
+
+  It is not the full foreground with the colour removed. That drawing carries its structure
+  in fill alpha — thirty-odd paths between 0.1 and 1.0 — and a layer the system re-tints
+  keeps the alpha, so the faint marks become invisible and the rest turns to mush. This is
+  the same motif reduced to what survives one flat colour: the scanning playhead, the 3n+1
+  rise and the 4-2-1 collapse, on a baseline.
+
+  Everything sits inside the 66dp safe circle of the 108dp canvas, so no mask can clip it.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Scanning playhead -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,34h3v39h-3z"/>
+
+    <!-- The sequence: rise, peak, collapse -->
+    <path android:fillColor="#FFFFFF" android:pathData="M43,50h3v20h-3z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M51,40h3v30h-3z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M59,54h3v16h-3z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M66,58h3v12h-3z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M72,62h3v8h-3z"/>
+
+    <!-- Baseline -->
+    <path android:fillColor="#FFFFFF" android:pathData="M34,70h41v3h-41z"/>
+</vector>

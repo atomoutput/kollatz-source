@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!--
+      The one place the product is named. Everything the user can read — launcher
+      label, foreground-service notification, About, and the GUIDE prose — resolves
+      through here rather than repeating the literal, so the name cannot drift out of
+      agreement with itself again.
+
+      The application ID stays com.atomoutput.volkann: it is permanent once published,
+      and it is not a name anyone reads. The code's package is com.atomoutput.kollatz;
+      the two are separate settings in app/build.gradle.kts.
+    -->
+    <string name="app_name">Kollatz</string>
+    <string name="app_tagline">Generative MIDI sequencer</string>
+
+    <!-- Spoken by TalkBack over the splash, and the label on its click action. -->
+    <string name="splash_skip">Skip intro</string>
+
+    <!--
+      Shown when playback starts, not at launch, and only after the permission has already
+      been refused once. The copy says what the permission buys and what refusing costs,
+      because refusing costs very little and the user should be able to tell.
+    -->
+    <string name="notification_permission_title">Playback controls</string>
+    <string name="notification_permission_rationale">Kollatz keeps playing with the screen off. Allowing notifications puts a Stop control in the notification shade so you can reach the transport without unlocking.\n\nPlayback works either way — without it you will need the in-app Stop.</string>
+    <string name="notification_permission_allow">Allow</string>
+    <string name="notification_permission_not_now">Not now</string>
+    <string name="notification_permission_denied">No playback notification. Use the in-app Stop.</string>
+
+    <!--
+      UI copy. Moved out of the composables so it can be translated and so a
+      pseudo-locale run can find what clips. Terse control mnemonics (SEQ, M, S, T1)
+      are deliberately still literals — see the commit for why.
+    -->
+
+    <!-- Copy that takes a value. Positional args so a translation can reorder them. -->
+
+    <!--
+      A count, so it is a plural. English needs one form here and most languages need
+      more; declaring it as a plural is what lets a translation supply them.
+    -->
+
+    <!--
+        UX-002. Names for controls that are drawn rather than written. A step in the grid is
+        a coloured rectangle and a lane dot is a circle; neither carries any text, so without
+        these a screen reader arrives at sixteen identical unnamed switches and can only say
+        "on" or "off" about each in turn.
+    -->
+
+    <!--
+        An anchor's row is a readout rather than sixteen switches, so it is described once
+        as a whole instead of announcing steps that cannot be operated. The engine is named
+        because which one is running is the thing that determines what is heard, and the
+        count is given because a screen reader gets nothing at all from the marks.
+    -->
+
+    <!--
+        FREEZE, on the CMP screen. An anchor develops by default now, so this caption is
+        where the user finds out that holding one still is available at all — two of the
+        three engines can be locked through their own parameters, but an orbit cannot.
+    -->
+
+    <!--
+        Shown when a note edit is refused on a track an engine is driving. The piano roll
+        used to accept these and drop them at the next bar, which is worse than refusing:
+        the work looked done. Says which half of the step is still the user's, because the
+        conditions, probability, retrig and micro-timing beside it do survive.
+    -->
+
+    <!--
+        Mute and solo are drawn as a single letter in a 20dp square, so "M" was the entire
+        name a screen reader had for the control that silences a track.
+    -->
+
+    <!--
+        UX-004. The always-present transport. Both controls draw an icon or a single
+        character, so these are the only name they have; and the panic label changes with
+        the armed state because "protected but fast" is only honest if being armed is
+        something the user is told about rather than something they have to have noticed.
+    -->
+
+    <!--
+        What kind of thing is being deleted, substituted into msg_delete_item. These reached
+        the screen as bare Kotlin literals ("preset", "sound") passed as arguments rather
+        than written in a Text call, which is why UX-017's sweep did not see them.
+    -->
+
+    <!-- ===================== UX-017, second pass ===================== -->
+    <!--
+        The copy the guard could not see. It scanned line by line for `Text("`, so a call
+        with its literal on the next line, or with an `if` between the two, was invisible;
+        the sweep now reads every literal in ui/ and judges it as prose. These are what it
+        found once it could look properly.
+    -->
+
+    <!-- Lanes -->
+
+    <!-- MIDI connection -->
+    <string name="midi_output_title">output</string>
+    <string name="midi_input_title">input</string>
+    <string name="midi_port_none">none</string>
+    <string name="midi_output_none_detail">send nothing; the internal voice still plays</string>
+    <string name="midi_input_none_detail">listen to nothing</string>
+    <string name="midi_port_absent">chosen · not plugged in</string>
+    <string name="midi_port_peripheral">be found over bluetooth</string>
+    <string name="midi_port_peripheral_detail">this phone waits as bluetooth MIDI gear for a device to connect to it</string>
+    <string name="midi_output_peripheral_detail">this phone waits as bluetooth MIDI gear; what connects to it and listens hears what it sends</string>
+    <string name="midi_devices_scan">scan</string>
+    <string name="midi_devices_bluetooth">bluetooth</string>
+    <string name="midi_devices_close">close</string>
+    <string name="profile_on_device">on the device</string>
+    <string name="profile_this_will">this will</string>
+    <string name="profile_mapping">mapping</string>
+    <string name="profile_bypass">cc bypass</string>
+    <string name="profile_send">send now</string>
+    <string name="profile_apply">apply</string>
+    <string name="profile_track_line">%1$02d  %2$s  ch %3$02d  %4$d cc</string>
+    <string name="midi_no_devices">No device for this found.\nPlug one in by USB and scan, or tap bluetooth to find one nearby.</string>
+    <string name="midi_no_devices_usb">No device for this found.\nPlug one in by USB, then scan.</string>
+
+    <!--
+        Device profiles write CC to real hardware, so each option says what it will do to
+        the sound already on the device. This is the copy a mistranslation would make
+        dangerous rather than merely confusing.
+    -->
+    <string name="profile_send_protected">Protected. Generating, randomizing or loading a preset will not send CC to this device — only moving a slider does.</string>
+    <string name="profile_send_now">Sends the values above now, and on every generate, randomize or preset load — overwriting the sound on your device.</string>
+    <string name="profile_send_later">Nothing sent now, but generating, randomizing or loading a preset will send these CCs and overwrite the sound on your device.</string>
+
+    <!-- Spoken by TalkBack. Custom actions on the X/Y pad, and controls drawn as shapes. -->
+
+    <!-- Sound design -->
+    <!-- a channel number, not a count of channels -->
+
+    <!-- Clips -->
+
+    <!-- Euclidean -->
+
+    <!-- The Walk\'s captions: what the knob you are holding is doing to the music. -->
+
+    <!-- Conditional rule summaries, shown one per row. -->
+    <!-- the first number is a track, the second a repeat count written as 4x -->
+    <!-- a percentage, which has one form -->
+    <!-- a track number and a percentage; neither is a quantity -->
+    <!-- a track number and a percentage; neither is a quantity -->
+
+    <!-- Settings -->
+
+    <!-- Acid generator: what each control does, shown under its slider. -->
+
+    <!-- Logic mode -->
+    <!-- track numbers, not counts -->
+
+    <!--
+        The two confirmations the pseudo-locale run caught shipping in English: their titles
+        were resources and their bodies were literals, which is exactly the shape the old
+        guard could not see.
+    -->
+
+    <!-- The internal voice panel: what a screen reader says for controls drawn without words. -->
+
+    <!-- First run: where notes go. -->
+    <string name="sound_choice_title">Where should notes go?</string>
+    <string name="sound_choice_body">%1$s can drive MIDI gear, play its own voice on this phone, or both. You can change it per channel later in ⋮ › setup › routing.</string>
+    <string name="sound_choice_internal">This phone</string>
+    <string name="sound_choice_internal_detail">The built-in voice plays every channel, with a drum kit on the first eight. Nothing needs to be plugged in.</string>
+    <string name="sound_choice_external">MIDI gear</string>
+    <string name="sound_choice_external_detail">Every channel goes out of the MIDI port, as before. The internal voice stays off and costs nothing.</string>
+    <string name="sound_choice_both">Both</string>
+    <string name="sound_choice_both_detail">Every channel plays the internal voice and goes out to the port.</string>
+    <!-- Project sheet and tempo panel -->
+    <!-- The machine page's picker: what choosing "off" does (docs/drum-machines.md). -->
+    <!-- What tapping the machine page's picture does, for TalkBack. -->
+    <string name="machine_hear">play the sound</string>
+    <!-- Setup's learn page with nothing learnt yet: how MIDI Learn starts. -->
+    <string name="learn_how">hold any control, choose learn, then move a knob on the gear</string>
+    <!-- The full-screen ring (ui/panel/FullRing.kt). Its readout: the chosen step, the layer and its value. -->
+    <string name="full_step">step %1$02d · %2$s %3$s</string>
+    <!-- Its readout with no step chosen: the track and the layer being drawn. -->
+    <string name="full_track">track %1$02d · %2$s</string>
+    <!-- Paste tapped before anything was copied. -->
+    <string name="full_copy_first">copy a loop first</string>
+    <!-- For TalkBack: what the unmute key does. -->
+    <string name="full_unmute">unmute every track and clear every solo</string>
+    <!-- For TalkBack: the ring's corner key, both ways. -->
+    <string name="full_open">fill the screen with the ring</string>
+    <string name="full_close">give the frame back</string>
+    <!-- The readout while MIDI Learn waits for a knob: what it will learn. -->
+    <string name="learn_waiting">learn %1$s · move a control</string>
+    <!-- A learnt knob in setup's list: its controller number and MIDI channel. -->
+    <string name="learn_knob">cc %1$03d · %2$02d</string>
+    <!-- TalkBack for the echo's picture on mix mode's echo page: how many repeats it draws. -->
+    <string name="fx_echo_picture">echo repeats in view: %1$d</string>
+    <!-- TalkBack for the space's picture on mix mode's space page: its decay time in seconds. -->
+    <string name="fx_space_picture">space, decay %1$.2f seconds</string>
+</resources>

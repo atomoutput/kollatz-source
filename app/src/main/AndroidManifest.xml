@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-feature android:name="android.hardware.usb.host" android:required="false" />
+    <uses-feature android:name="android.software.midi" android:required="true"/>
+    <uses-feature android:name="android.hardware.sensor.accelerometer" android:required="false" />
+    <uses-feature android:name="android.hardware.sensor.gyroscope" android:required="false" />
+    <!-- Bluetooth MIDI through the system's companion picker needs no Bluetooth permission. Being
+         found over Bluetooth (BluetoothMidiPeripheral) does: advertising and serving GATT, asked
+         for at runtime from Android 12 only when it is chosen, granted at install before that.
+         The legacy two imply Bluetooth hardware to Play, hence the explicit required="false". -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-feature android:name="android.hardware.bluetooth" android:required="false" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+    <uses-feature android:name="android.software.companion_device_setup" android:required="false" />
+
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Ableton Link (setup › link), and nothing else: the app's only network use. It talks to
+         other apps on the local network, by multicast to find them and then directly, and opens
+         no socket until Link is enabled. Android filters multicast arriving over Wi-Fi unless a
+         multicast lock is held, which needs the last of these. All are granted at install. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <application
+        android:allowBackup="true"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.Kollatz"
+        tools:targetApi="31">
+        <!--
+            singleTask: one activity, so one SequencerViewModel. As `standard`, every
+            USB_DEVICE_ATTACHED (plugging in MIDI gear) and some launcher intents stacked a new
+            instance with a second sequencer, until Android refused another MIDI listener and the
+            next launch crashed ("too many MIDI listeners"). Found by a monkey run, 2026-11-20.
+        -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name"
+            android:theme="@style/Theme.Kollatz"
+            android:screenOrientation="unspecified"
+            android:launchMode="singleTask"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize">
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED"
+                android:resource="@xml/device_filter" />
+        </activity>
+
+        <!--
+            The launcher entry keeps the component name it was published under. Home-screen
+            icons point at a component, not just the app, and MainActivity moved from
+            com.atomoutput.volkann to com.atomoutput.kollatz with the code package. Some
+            launchers drop an icon whose component has gone; this name keeps it in place.
+        -->
+        <activity-alias
+            android:name="com.atomoutput.volkann.MainActivity"
+            android:targetActivity=".MainActivity"
+            android:exported="true"
+            android:label="@string/app_name">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity-alias>
+
+        <service
+            android:name=".MidiPlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+    </application>
+
+</manifest>

@@ -1,0 +1,66 @@
+#
+# OPS-002. The one place a dependency version is written.
+#
+# Before this, versions were spread across the root script, the app script and — for the
+# Compose compiler — a third line that has to agree with the Kotlin plugin without saying
+# so. Two of them were already load-bearing in ways nothing in the build recorded:
+#
+#   compose-bom stays at 2024.01.00. 2025.01.01 breaks the label column layouts. This is
+#   the constraint the review's "upgrade as a tested compatibility set" (OPS-001) has to
+#   work around, not through.
+#
+#   compose-compiler and kotlin are one decision, not two. 1.5.14 is the extension for
+#   Kotlin 1.9.24; moving either alone produces a compiler that refuses the other.
+#
+# OPS-001 added a third, found by upgrading:
+#
+#   kotlin cannot go past 1.9.24 while compose-bom is held. Kotlin 1.9.25 emits metadata
+#   that the lint checks shipped inside Compose 1.6.0 cannot read, and lint dies with
+#   "Exception occurred when reading Kotlin metadata" inside
+#   androidx.compose.runtime.lint.UnrememberedStateDetector. The suggested workaround is
+#   to disable UnrememberedMutableState, which trades a real Compose correctness check
+#   for a patch release of Kotlin. Not worth it. This ceiling lifts when the BOM does.
+#
+[versions]
+kotlin = "1.9.24"
+agp = "8.13.2"
+# Bound to `kotlin` above, and capped by `compose-bom` — see the notes at the top.
+compose-compiler = "1.5.14"
+# Held deliberately — see the note at the top of this file.
+compose-bom = "2024.01.00"
+# The AndroidX lines below are deliberately not moved with AGP and Kotlin: lifecycle 2.8+
+# raises the Compose floor above 1.6.0, which would override the held BOM from underneath.
+# app/gradle.lockfile is what makes that checkable rather than a worry — every
+# androidx.compose module in it must still read 1.6.0.
+core-ktx = "1.12.0"
+lifecycle = "2.7.0"
+activity-compose = "1.8.2"
+serialization-json = "1.6.2"
+junit = "4.13.2"
+robolectric = "4.12.2"
+
+[libraries]
+androidx-core-ktx = { module = "androidx.core:core-ktx", version.ref = "core-ktx" }
+androidx-lifecycle-runtime-ktx = { module = "androidx.lifecycle:lifecycle-runtime-ktx", version.ref = "lifecycle" }
+androidx-lifecycle-viewmodel-compose = { module = "androidx.lifecycle:lifecycle-viewmodel-compose", version.ref = "lifecycle" }
+androidx-activity-compose = { module = "androidx.activity:activity-compose", version.ref = "activity-compose" }
+
+# The BOM supplies the version for every androidx.compose entry below it.
+androidx-compose-bom = { module = "androidx.compose:compose-bom", version.ref = "compose-bom" }
+androidx-compose-ui = { module = "androidx.compose.ui:ui" }
+androidx-compose-ui-graphics = { module = "androidx.compose.ui:ui-graphics" }
+androidx-compose-ui-tooling-preview = { module = "androidx.compose.ui:ui-tooling-preview" }
+androidx-compose-material3 = { module = "androidx.compose.material3:material3" }
+androidx-compose-material-icons-extended = { module = "androidx.compose.material:material-icons-extended" }
+
+kotlinx-serialization-json = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version.ref = "serialization-json" }
+
+junit = { module = "junit:junit", version.ref = "junit" }
+robolectric = { module = "org.robolectric:robolectric", version.ref = "robolectric" }
+androidx-compose-ui-test-junit4 = { module = "androidx.compose.ui:ui-test-junit4" }
+androidx-compose-ui-test-manifest = { module = "androidx.compose.ui:ui-test-manifest" }
+
+[plugins]
+android-application = { id = "com.android.application", version.ref = "agp" }
+kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
+kotlin-serialization = { id = "org.jetbrains.kotlin.plugin.serialization", version.ref = "kotlin" }

@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    The GUIDE, opened from ⋮ › help. Rewritten on 14 November 2026 for the fixed frame, which
+    replaced the old workspaces; the names in bold are the words on the frame's cells and keys,
+    so a reader can find each one. HelpContent.kt holds the structure; every word is here.
+    Intros are formatted with the product's name (%1$s), so a literal percent sign in one must be
+    doubled. Text between ** pairs is drawn bright.
+-->
+<resources>
+
+    <string name="help_title">guide</string>
+    <string name="help_close">close</string>
+
+    <!-- ==================== frame ==================== -->
+
+    <string name="help_frame_tab">frame</string>
+    <string name="help_frame_intro">%1$s is one fixed frame: the same rows in every mode, nothing scrolling, and nothing sliding over it except the hold ring and the ⋮ menu.</string>
+
+    <string name="help_frame_rows_title">The rows, top to bottom</string>
+    <string-array name="help_frame_rows_bullets">
+        <item>**Transport**: play, the tempo, undo, redo and **⋮**. Tap the tempo for its page: tempo, speed, master swing, scatter, root and scale. Hold play for **panic**, which silences every held note.</item>
+        <item>**Display**: what the mode is about, and in most modes the editor too.</item>
+        <item>**Readout**: the name and exact value of whatever was touched last. The key at its right puts the names under the cells or takes them away.</item>
+        <item>**Bank**: the page\'s controls, eight cells in two rows.</item>
+        <item>**Page keys**: the mode\'s pages. Small squares under a page\'s word mean it has more than one bank; tap the page key again for the next.</item>
+        <item>**Track keys**: the track every page edits, with what it plays under its number. A bar above a key shows the track sounding, and a line through it shows it muted. Flick a key down to mute its track, up to solo it; hold it for mute, solo, copy, paste and clear. With more than eight tracks, a key switches between the two sets of eight.</item>
+        <item>**Mode keys**: pattern, sound, mix and play. Setup, the project and this guide are in **⋮**.</item>
+        <item>Turn the phone on its side and the display moves to the left, with everything else beside it.</item>
+    </string-array>
+
+    <string name="help_frame_touch_title">Touching things</string>
+    <string-array name="help_frame_touch_bullets">
+        <item>**Drag** a value up or down. It moves on from where it was and never jumps to the finger. A firmer tick marks the point where it crosses its default.</item>
+        <item>**Tap** a key to do what it says. Tapping a choice of four options or fewer steps to the next one; a longer choice is dragged.</item>
+        <item>**Hold** anything for the ring. It opens under the finger, and the same finger slides to choose. A value offers default, random, copy and, once something is copied, paste, then **learn**: move a knob on MIDI gear connected as the input, and from then on that knob turns this value. A learnt value has a small square in its corner, and its ring offers **forget**. A track key offers mute, solo, copy, paste and clear, and play offers panic.</item>
+        <item>A word in red removes or replaces something. Reset, restore, delete, new and quit cannot be undone, so tapping one only explains this; hold it and choose from the ring to do it.</item>
+        <item>Undo and redo step back and forward through edits to the project.</item>
+    </string-array>
+
+    <!-- ==================== pattern ==================== -->
+
+    <string name="help_pattern_tab">pattern</string>
+    <string name="help_pattern_intro">Pattern mode writes the selected track. The ring is its loop, and the pages set its steps, its loop, where its notes come from, its notes one by one, its lanes, its playheads and its variations.</string>
+
+    <string name="help_pattern_ring_title">The ring</string>
+    <string-array name="help_pattern_ring_bullets">
+        <item>The outer ring is the selected track\'s loop, one wedge per step, with the other tracks inside it. Changing the length divides the circle again, so the ring is always the whole loop, up to 64 steps. Outside it a ruler reads like a clock: a tick for each step, a longer one for each beat of four, the longest for each bar of 16. The last step is always numbered, so the ring says how long the loop is.</item>
+        <item>What a stroke does depends only on where the finger lands. On the velocity layer, landing on an empty step adds steps along the path, and the distance from the centre sets their velocity. Landing on an active step edits the active steps the stroke crosses. On any other layer, every stroke edits.</item>
+        <item>Strokes that begin in the **off band**, just inside the ring, remove steps. A stroke that starts on a step never removes anything, however far in it goes.</item>
+        <item>**Tap** an empty step to add it and an active one to remove it; either way it becomes the step the step page edits. On the step page itself, a tap on an active step only chooses it, and a second tap removes it. **Hold** a step and its six most-used values open around the finger: flick towards one, slide up or down to set it, and lift.</item>
+        <item>The **layer key**, top left, picks the value the ring draws: velocity, chance, timing, retrig, condition, and a lock if the track has something to lock (a CC slider, or the internal voice). Tap it for the next layer; hold it for the list.</item>
+        <item>On the lock layer the ring draws one lock across every step, and the layer key names it: **body decay**, **fold**, a machine\'s **decay**. To choose which, touch that lock on the step page; the ring switches to it. A stroke then draws it across the steps it crosses. A step without the lock shows the track\'s own value, faint, and a small mark inside the ring shows every step that locks anything.</item>
+        <item>**Pinch** the ring to set the loop\'s length: fingers apart make it longer, together shorter, a step at a time, with a heavier tick at 16, 32, 48 and 64. The centre shows the length while you pinch. A shorter loop keeps its last steps, and making it longer again brings them back. The loop page sets the length too.</item>
+        <item>**Twist** two fingers on the ring to turn the loop: a step for every wedge they turn, clockwise later, anticlockwise earlier. Two fingers do whichever they start doing first, so a pinch never turns the loop and a twist never changes its length.</item>
+        <item>The **corner key** at the ring\'s bottom left, or a double tap on its centre, fills the screen with the ring and puts the bank, pages and modes away. What stays is for playing: play and the tempo (drag the number), undo and redo, a readout of the step being edited, every layer as a key, and every track with a mute key under it, one touch each.</item>
+        <item>Its tools rewrite the whole loop at once, counting from the chosen step: **←** and **→** turn it, **÷2**, **÷3** and **÷4** put a step on every second, third or fourth step and the rest off, **invert** flips every step, **reverse** plays it backwards, **×2** doubles it with a copy of itself. **fill** plays fills while held. **random** writes new steps, **copy** and **paste** move a loop to another track, **unmute** clears every mute and solo, and holding **clear** empties the loop. The corner key, back or a double tap on the centre give the frame back.</item>
+    </string-array>
+
+    <string name="help_pattern_pages_title">The pages</string>
+    <string-array name="help_pattern_pages_bullets">
+        <item>**step**: the chosen step\'s velocity, chance, timing, gate, tie, retrig and condition. Tap step again for its locks, one for each of the track\'s CC sliders. A lock reads “—” until it is set: drag up from there to lock it, and hold it and choose default to unlock it.</item>
+        <item>A track the internal voice plays has four more lock pages after those: any of the voice\'s settings, from rate and drift to body, pan and send, then the drum machine and its eight controls, for that step\'s note alone. Locking a different machine on some steps turns one track into a kit. They use the engine\'s own 0–127 values, and the next step without the lock puts the setting back.</item>
+        <item>Touching any lock also puts it on the ring\'s lock layer, to draw across the loop. Settings that choose rather than turn (source, law, process, body, machine) are locked here, one step at a time, where each choice is named.</item>
+        <item>**loop**: the loop\'s length, rate, direction, offset, swing, mask, and loop ties, which carries a tie over the end of the loop.</item>
+        <item>**notes**: what writes the track\'s notes. The top row chooses **manual**, **euclid**, **logic**, **acid** or **engine**, and the rest of the bank holds that writer\'s settings.</item>
+        <item>Manual has shift (earlier and later), random (new hits, by setup › random) and clear. Euclid has pulses, rotation, a preset and a ratio. Logic plays where two other tracks agree, by its operation. Acid writes a bassline and has a generate key. The engines are described under engines.</item>
+        <item>**roll**: a piano roll one octave high and sixteen steps wide, showing what the ring shows. Tap an empty cell to put a note there; several notes on one step make a chord. Tap a note to choose it; either way you hear it. Drag a note to move it in time and pitch, drag its end to stretch it, and drag across empty cells to draw a note that long. Hold a note to delete it. Two fingers scroll, up and down by octave and sideways by page; the corner shows the page and a tap turns it, and a tap on a key down the left sounds it. Marks at the top and bottom edges are notes in other octaves, and an outlined note is a step playing the track\'s note. The roll and the ring keep one place: choosing a note chooses its step on the ring, a step chosen there opens the roll on it, and while it plays the page turns with the playhead.</item>
+        <item>The roll\'s bank sets the chosen note\'s velocity, length, offset and chance, and moves the octave and the page.</item>
+        <item>**lanes**: up to four modulation lanes, each sequencing one CC slider, velocity, or, on a track the internal voice plays, one of the voice\'s settings, at its own length, rate and direction. The ring shows the chosen lane outside the track\'s steps. Tap or stroke to set its values, or stroke from the off band to return them to the middle. Tap a lane\'s **target** for a map of everything it can move.</item>
+        <item>**trigs**: four lanes that change how steps play. **skip** silences a step, **accent** plays it at full velocity, **gate** sets how long it sounds, and **slide** holds an acid track\'s note into the next one (other tracks ignore it). Choose one in the bank and paint it on the ring: a tap flips a step, a stroke turns steps on and a stroke from the off band turns them off. Gate is drawn like a lane, with a value for each step.</item>
+        <item>Painting a trig lane makes it, and **clear** removes it. A new gate lane starts from the steps\' own gates and replaces them until it is cleared. Hold a step to fill the lane every second, third or fourth step from it (**÷2**, **÷3**, **÷4**) or to invert it. A lane follows the track\'s playhead; turn **follow** off to give it its own rate and direction. Its length repeats it against the track either way.</item>
+        <item>**heads**: up to three more playheads reading the same steps. Each has its own level, octave, semitone, rate, direction, delay and inversion; **level** is a share of each note\'s own velocity, and at 0 a head moves without sounding. Head 1 is the track\'s own playhead: its rate and direction are the track\'s, and switching its **plays** off leaves only the other heads sounding. Every head follows the track\'s mute and solo, its probability mask and each note\'s chance.</item>
+        <item>**vary**: breeding. **breed** makes four offspring of the track, or of every track, drawn as four rings. Tap one to hear it from the next bar. Hold one to keep it or to go back to the parent, or use **keep** and **discard**. Strength sets how far offspring stray, and the switches say what they may change.</item>
+        <item>Vary\'s second bank: **evolve** rerolls the track by itself every few bars, and roll density and roll intensity shape what a roll changes.</item>
+    </string-array>
+
+    <!-- ==================== sound ==================== -->
+
+    <string name="help_sound_tab">sound</string>
+    <string name="help_sound_intro">Sound mode shows what makes the selected track\'s sound: the internal voice, MIDI gear, or both. Which one it is follows from setup › routing.</string>
+
+    <string name="help_sound_voice_title">The internal voice</string>
+    <string-array name="help_sound_voice_bullets">
+        <item>**engine**: what the part plays, every choice laid out together in the display. First the voice\'s own sources, two rows of five: walk, blip, morph, the orbits lorenz, henon, standard, ginger and crackle, then ball and dust. Then the drum machines: eight FM, ten analog and nine modal (struck membranes, bars and plates). Tap any to play it. A source turns the machine off, a machine replaces the source, and either is one touch from the other. The display draws the sound as it is set, with the sound coming out over it. For a source that is its waveform, and a sideways flick across it gives the next or previous seed. For a machine it is one hit, with how long it lasts. With a source playing, the bank is its settings: source, tuning, rate, points, value drift, timing drift, gravity and law. With a machine, the bank is the machine\'s eight controls; the first is always its pitch and the second its length. While a machine plays, the source and contour settings it replaces are left out of their pages. They come back while a step locks the machine to **none**, because that step plays the source.</item>
+        <item>A part playing a machine has no contour page, since the machine replaces it. Tap **engine** again for its second bank, **hit**: tuning, then **vary**, **pitch vary** and **home** (how far each hit wanders from the dialled sound, and how hard it comes back; at zero every hit is the same), law, envelope, controls and **choke**: parts in the same choke group cut each other off, as a closed hat cuts an open one (the starter kit\'s two hats are group 1). Its third bank, **vary**, is how much of each control\'s wander is heard, so the decay can breathe while the pitch holds still. Body and char show the machine too, so the drum stays in view while it is shaped. The modulator\'s **strikes** hit the machine again at each crossing, from a roll to a buzz to a tone; with the envelope on sustain, letting go of a note chokes it.</item>
+        <item>The voice is three Walks: a waveform, the contour of its loudness, and a modulator. Each Walk is a closed line of points that drift away and are pulled back by gravity. The display draws the Walk the page is about large, and the other two small beneath it.</item>
+        <item>Flick sideways across the display for the next or previous waveform seed.</item>
+        <item>**contour**: loudness over the note. Envelope, length, points and controls, then the same drift, gravity and law.</item>
+        <item>**body**: a resonant body after the voice. Which body, its tune, decay and damping, and how much of it is heard.</item>
+        <item>**char**: character. A waveset process with its amount and mix, then fold and decimate.</item>
+        <item>**mod**: the modulator. Its destination, what it listens to and its strikes; then its rate, depth and points, and its drift, gravity and law. Tap **destination** for a map of everything the modulator can move on this part, under the page each setting lives on; one tap points it there. Dragging the cell still steps through them.</item>
+        <item>**lfo**: up to eight LFOs, as on MIDI gear, each moving one of the voice\'s settings (or a CC slider) around where the sound pages set it, in time with the sequence. They stop moving it when the transport stops. Tap an LFO\'s **target** for a map of everything it can move.</item>
+    </string-array>
+
+    <string name="help_sound_midi_title">MIDI gear</string>
+    <string-array name="help_sound_midi_bullets">
+        <item>**cc**: the track\'s CC sliders, eight to a bank. They are also bars in the display, dragged directly. A track with none yet shows **add**.</item>
+        <item>**sliders**: setting the sliders up. Choose one of up to sixteen and set its controller number and its channel, which is either its own or the track\'s. A slider still named after its number is renamed when the number changes. Add and remove are here too, and the second bank has **name**, to type a name of its own.</item>
+        <item>**lfo**: up to eight LFOs, each with its shape, what it moves (a slider, or on a track the voice plays too, one of the voice\'s settings), rate, depth, phase and sync.</item>
+        <item>**route**: the track\'s MIDI channel, and the note it plays on a step that has no notes of its own.</item>
+        <item>A track that plays both the voice and gear has the voice\'s pages and a **midi** page holding its sliders, their setup and its route.</item>
+    </string-array>
+
+    <!-- ==================== mix ==================== -->
+
+    <string name="help_mix_tab">mix</string>
+    <string name="help_mix_intro">Mix mode is every track at once: level, pan, the space send or the echo send as faders in the display, and what each page is about in the bank.</string>
+
+    <string name="help_mix_faders_title">Faders</string>
+    <string-array name="help_mix_faders_bullets">
+        <item>Drag a fader, or several faders with several fingers. Tap the key under a fader to mute its track, or hold it for solo.</item>
+        <item>On the level page each fader shows its track\'s live level, cut out of the fader, and turns red along the top when the track clips. A track that only goes out over MIDI shows each note\'s velocity instead.</item>
+        <item>A track on the internal voice has the voice\'s own level, pan and two sends. A MIDI track uses its sliders for CC 7, 10, 91 and 94 where it has them. A track without the slider has a grey fader that does not move.</item>
+        <item>Under level and pan the bank is what comes back: the space\'s return, the echo\'s return, how much of the echo goes on into the space, and the master.</item>
+    </string-array>
+
+    <string name="help_mix_effects_title">The space and the echo</string>
+    <string-array name="help_mix_effects_bullets">
+        <item>**space** is a reverb. Its page draws the tail above the sends: the gap is the pre-delay, the slope is the decay. Size stretches the room and glides there, so sweeping it bends the tail. Diffusion turns a click into a wash, motion keeps a long tail from ringing, and the low cut keeps bass out of it.</item>
+        <item>**shimmer** pitches the tail up (or down) by its interval each time round, so it climbs. **freeze** holds whatever is in the space for as long as it is on, and ignores anything new.</item>
+        <item>**echo** is a tape-like delay. Its page draws the repeats, the left above and the right below. With **sync** its time is a division of the beat (t triplet, d dotted) and follows the tempo; free, it is in milliseconds. A new time glides, as tape speeds up or slows down.</item>
+        <item>Feedback past 100 runs away into the saturator instead of exploding, and **drive** says how early it bends. Ping-pong sends repeats from side to side, spread holds the right back, wow wobbles the tape, and smear blurs each repeat a little more than the last.</item>
+        <item>**duck** pulls an effect down while its send is busy and lets it up in the gaps. Lock **space send** or **echo send** on one step (step page, last voice page) to throw just that hit into an effect.</item>
+    </string-array>
+
+    <!-- ==================== play ==================== -->
+
+    <string name="help_play_tab">play</string>
+    <string name="help_play_intro">Play mode is for performing: what is played live rather than written.</string>
+
+    <string name="help_play_pages_title">The pages</string>
+    <string-array name="help_play_pages_bullets">
+        <item>**pads**: a pad for each track, showing its hits as bars. Tap a pad to mute its track. Hold **solo** or **fill** above the pads with one hand and tap pads with the other.</item>
+        <item>Turn **hit** on and the pads play their tracks instead, as the finger lands: louder toward the top of a pad, softer toward the bottom. Turn **rec** on as well and, while the loop runs, every strike is written on the nearest step: one take is one undo. Rec also records a MIDI keyboard into the chosen track.</item>
+        <item>The pads\' bank has **repeat**, a beat repeat that lasts while a finger is on a division. Then transpose down and up, and every track\'s mask and offset at once.</item>
+        <item>**scenes**: sixteen scenes to a bank, in four banks. Tap a scene to launch it: at once while stopped, and at the next bar line while playing, with a white corner on it while it waits. Hold it to launch it **now**, add it to the **chain**, rename or delete it, or move it a place earlier or later. **capture** saves what is playing as a scene, and **return** goes back to the live pattern.</item>
+        <item>The **chain** plays scenes one after another, **bars** bars each, round and round: a song. Hold a scene and choose chain to add it to the end; its places in the chain are numbered on it, and the one playing is lit. Tap **chain** to play or stop it; hold it to **drop** the last place or clear it. Tapping a scene by hand stops the chain.</item>
+        <item>Once a project has scenes, the transport says which is playing (live, a scene, or the chain\'s place). Tap it to come here from any mode; hold it to go back to the live pattern.</item>
+        <item>**xy**: drag the dot and every CC mapping moves with it. Unless the pad is frozen, letting go springs it back to the middle and sends each mapping its centre.</item>
+        <item>The xy bank chooses one of up to eight mappings and sets its CC, its channel, how far X and Y move it, and its centre. Then freeze, humanize, tilt (steering by the phone\'s motion), and add and remove.</item>
+        <item>**gen**: the generators together. A new seed, iterate, and back and forward through their history. Snapshots a to d: tap to load one, hold to save one.</item>
+        <item>Gen also has the **organism**, which makes every engine iterate by itself every few bars and drift as far as it is allowed to.</item>
+        <item>**rules**: if this, then that. The display lists the project\'s rules, eight to a page. Tap a rule to edit it; the row after the last adds one, and holding a rule deletes it. The bank sets when a rule fires, what it watches, what it does and to which track.</item>
+    </string-array>
+
+    <!-- ==================== setup ==================== -->
+
+    <string name="help_setup_tab">setup</string>
+    <string name="help_setup_intro">Setup, from ⋮, is how %1$s connects: ports and clock, Ableton Link, learnt controls, the device, where notes go, what random may change, and the app.</string>
+
+    <string name="help_setup_pages_title">The pages</string>
+    <string-array name="help_setup_pages_bullets">
+        <item>**ports**: what is connected. **output** chooses the device notes, CCs and clock are sent to, and **input** the one clock, notes and learnt knobs arrive from; tapping either line in the display does the same. Both offer **none**, which sends or listens to nothing, and the internal voice plays either way. A chosen device opens again whenever it is plugged in, and **none** stays none. **scan** looks for devices again, and **unplug** sets the input to none. **bluetooth**, in either chooser, finds Bluetooth MIDI gear nearby through the system\'s own picker, with no permission asked; gear chosen there is opened again at each launch while it is switched on. **be found over bluetooth**, in either chooser, turns it round for gear that can only look for other gear and connect to it, as some Bluetooth instruments and computers do: the phone waits as Bluetooth MIDI gear under its own Bluetooth name, and the other device finds it and connects. As the input, its clock, notes and knobs arrive as from any input, played at the times it sent them, so they come a little later but evenly. As the output, it hears what would go to a device, once it listens. It asks once for the nearby devices permission, and waits again at each launch. The first time a device connects, the phone asks to pair with it: the phone\'s Bluetooth address changes now and then, and only a device it is paired with finds it again by itself. Then **send clock**; **follow clock**, which plays to the input\'s clock and is switched on its own, not by choosing an input; and **pace**, how fast MIDI goes out.</item>
+        <item>**link**: **Ableton Link**, enabled or disabled. Enabled, the app joins the other apps on the same network that have Ableton Link enabled, and they share one tempo and keep their bars together: change the tempo in any of them and every one follows. Play starts on the next bar of the others, or at once with none; a loop\'s first step falls on a bar\'s first beat. **start stop** also starts and stops the app with the other apps that ask for it, and them with it. **offset** plays later than the beat, or earlier below zero: the internal voice\'s own delay is measured and allowed for, but not MIDI gear\'s or a Bluetooth speaker\'s. The display shows the other apps, the tempo, the four beats of the bar, and the delay allowed for. Enabling Ableton Link turns **follow clock** off, and turning follow clock on disables it: one clock at a time. A tempo key with **link** beside it says Ableton Link is enabled, and the number under it how many other apps there are. This is the only thing the app uses the network for.</item>
+        <item>**learn**: the knobs learnt for values, and what each turns on the chosen track. A learnt knob follows the panel, as a hardware instrument\'s encoders follow the track in front of them: one learnt on the engine page\'s decay turns the decay of whichever track is chosen, and one learnt on a step value turns the chosen step\'s. Hold one to forget it; hold the **forget** key to forget them all. The learnt knobs belong to the rig, so they stay when another project is loaded. Learning the **cc** of a CC slider is different: moving a knob on the gear sets the number the slider sends.</item>
+        <item>**device**: profiles for known instruments, listed in the display; tap one to apply it. The bank sets the number of tracks, from 1 to 16, and has **reset**, which clears what a profile set.</item>
+        <item>**routing**: where each channel\'s notes go, to MIDI, the internal voice, or both. Tap a channel in the display to change it, or set all channels at once. **cc-off** stops every track\'s automatic CC sends, and **cc-on** allows them again; the key lit is the one in force.</item>
+        <item>**random**: what the random key may change, in the bank: triggers, velocity, retrig, conditions, timing, locks, notes and CCs. In the display, tap a track to keep vary\'s breeding and project-wide random off it; the random key on its own notes page still changes it.</item>
+        <item>**app**: **backup** writes the whole library, its presets, sounds and kits, to one file, and **restore** reads one back with a hold, replacing items of the same name. Neither carries the project open now, nor what is set in setup. **quit** closes the app, with a hold. One preset, sound or kit goes in and out with **import** and **export**, beside the library\'s lists.</item>
+    </string-array>
+
+    <string name="help_setup_volca_title">Volca Drum projects</string>
+    <string-array name="help_setup_volca_bullets">
+        <item>Support for the Volca Drum has been removed. A project saved for it opens as six tracks on MIDI channels 1 to 6, playing notes, which a Volca in split mode still answers. Its sounds are no longer sent.</item>
+    </string-array>
+
+    <!-- ==================== project ==================== -->
+
+    <string name="help_project_tab">project</string>
+    <string name="help_project_intro">The project, from ⋮: presets, sounds and kits, each a list of eight rows to a page.</string>
+
+    <string name="help_project_library_title">The library</string>
+    <string-array name="help_project_library_bullets">
+        <item>Tap a row to choose it and again to let it go, or hold it to load or delete it. The line above the list names what is open: the project on presets, the chosen track\'s sound on sounds, and every track\'s sound together on kits. It is lit while no row is chosen; tapping it lets a chosen row go.</item>
+        <item>**save** names and saves what is open; typing the name of an existing row replaces it. **load** opens the chosen row; when that would replace unsaved work, it needs a hold. **import** reads a preset, sound or kit from a file into its own list, whichever it is, and chooses it there; it never replaces a row, so one with a name already taken comes in as “name 2”, and a file already in the library is not added twice. **export** writes the chosen row to a file or, with no row chosen, what is open, as it is now and with nothing saved first. The name given to the file is the name the item has in it, which is what an import on another device shows. **delete** removes the chosen row with a hold.</item>
+        <item>‹ and › page through the list. **new** starts an empty project, with a hold. Quitting the app is in setup › app.</item>
+    </string-array>
+
+    <!-- ==================== engines ==================== -->
+
+    <string name="help_engines_tab">engines</string>
+    <string name="help_engines_intro">The engines write a track\'s notes by themselves. Set pattern › notes to engine, then choose a role and an engine; that engine\'s settings follow them in the bank.</string>
+
+    <string name="help_engines_turing_title">Turing</string>
+    <string-array name="help_engines_turing_bullets">
+        <item>**register** (2 to 32): the shift register\'s loop. Longer goes further before repeating.</item>
+        <item>**mutation**: the chance of a bit flipping on each cycle. At 0 the loop is locked; at 100 it is pure chance.</item>
+        <item>**density**: how full the register is, its hits spread evenly.</item>
+        <item>**range** (1 to 4 octaves): how wide the pitches spread around the scale\'s centre.</item>
+    </string-array>
+
+    <string name="help_engines_attractor_title">Attractor</string>
+    <string-array name="help_engines_attractor_bullets">
+        <item>**shape**: Lorenz, a butterfly of folding melodies, or Rössler, a spiral of directional ones.</item>
+        <item>**orbit speed**: how fast the attractor is traced. Slow is sparse, fast is dense.</item>
+        <item>**chaos**: how wide the orbit swings, from tight loops to wide chaotic arcs.</item>
+        <item>**depth drives**: what the third axis controls: velocity, gate, or density.</item>
+        <item>**orbit range** (1 to 4 octaves): the pitch span.</item>
+    </string-array>
+
+    <string name="help_engines_ghost_title">Ghost</string>
+    <string-array name="help_engines_ghost_bullets">
+        <item>**listens to**: the track it shadows.</item>
+        <item>**ghost speed**: its rate against that track, from a quarter to four times. Below 1 it drifts out of phase; above it, it runs ahead.</item>
+        <item>**phase**: shifts the source by a fraction of the pattern. At 50 it is half a pattern behind.</item>
+        <item>**transpose** (up to four octaves either way) and **invert**, which mirrors the notes around the middle of the source\'s range.</item>
+        <item>**velocity spread** and **gate spread**: random variation of loudness and length.</item>
+    </string-array>
+
+    <string name="help_engines_counterpoint_title">Counterpoint</string>
+    <string-array name="help_engines_counterpoint_bullets">
+        <item>**listens to**: the track it answers.</item>
+        <item>**motion**: contrary, which mirrors the source\'s direction; oblique, a held note that moves on large leaps; or parallel, a fixed interval set by **interval**.</item>
+        <item>**repulsion** (0 to 12 semitones): the least distance it keeps from the source. At 0, unisons are allowed.</item>
+        <item>**hocket**: how far it plays only in the source\'s gaps; **phrase** groups that into phrases rather than single steps.</item>
+        <item>**threshold** and **shift** (oblique only): the size of leap that moves the held note, and how many scale degrees it moves.</item>
+    </string-array>
+
+    <string name="help_engines_walk_title">Walk</string>
+    <string-array name="help_engines_walk_bullets">
+        <item>A closed line of points read as a melody, the same kind of Walk the internal voice is made of.</item>
+        <item>**points**: how many. **crossings**: how many points go by each step.</item>
+        <item>**value drift** and **timing drift**: how far the points wander in pitch and in spacing. **law** is the shape of that wandering, and **gravity** pulls each point back to where it began.</item>
+    </string-array>
+
+    <string name="help_engines_every_title">Every engine</string>
+    <string-array name="help_engines_every_bullets">
+        <item>**freeze** holds what the engine has written, so iterating leaves it alone.</item>
+        <item>**velocity low** and **velocity high** set the floor and ceiling of its velocities, and **humanize** varies them at random.</item>
+        <item>**accent every** strengthens every Nth hit (0 is off). **gate variation** varies the note lengths.</item>
+        <item>A track in the **modulator** role moves another track instead of playing: **target track**, **target** and **depth**.</item>
+        <item>Play › gen generates, iterates and keeps snapshots for every engine at once.</item>
+    </string-array>
+</resources>

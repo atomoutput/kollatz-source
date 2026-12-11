@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The Stop action in the playback notification.
+
+  A square, not the platform pause glyph that was here before: this control stops the
+  transport, it does not suspend it, and the two are different commands with different
+  consequences for held notes.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <path android:fillColor="#FFFFFF" android:pathData="M6,6h12v12H6z"/>
+</vector>

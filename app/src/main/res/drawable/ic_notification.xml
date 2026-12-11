@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  The status-bar icon for the playback notification.
+
+  Android draws a notification small icon as a silhouette: it keeps the alpha channel and
+  discards the colour. A platform glyph was used here before, so the one place the app
+  appears while the user is in another app said nothing about which app it was.
+
+  Drawn white-on-transparent at the size it is actually seen, rather than scaled down from
+  the launcher mark — at 24dp the launcher's hairlines and 0.1-alpha matrix disappear or
+  alias into grey.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+
+    <!-- Scanning playhead -->
+    <path android:fillColor="#FFFFFF" android:pathData="M3,3h1.5v16.5H3z"/>
+
+    <!-- The sequence: rise, peak, collapse -->
+    <path android:fillColor="#FFFFFF" android:pathData="M7,9h1.5v9H7z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M10.5,5h2v13h-2z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M14.5,10.5h1.5v7.5h-1.5z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M18,13h1.5v5H18z"/>
+
+    <!-- Baseline -->
+    <path android:fillColor="#FFFFFF" android:pathData="M3,18h18v1.5H3z"/>
+</vector>

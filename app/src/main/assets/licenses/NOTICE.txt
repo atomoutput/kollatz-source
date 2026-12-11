@@ -1,0 +1,33 @@
+Kollatz
+Copyright (C) 2026 AtomOutput
+
+This program is free software: you can redistribute it and/or modify it under the terms of
+the GNU General Public License as published by the Free Software Foundation, either version 3
+of the License, or (at your option) any later version.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY;
+without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+See the GNU General Public License for more details: GPL-3.0.txt, beside this file.
+
+Source code: https://github.com/atomoutput/kollatz-source
+
+
+It includes:
+
+Ableton Link
+  Copyright 2016, Ableton AG, Berlin. All rights reserved.
+  GNU General Public License, version 2 or later: ableton-link-LICENSE.md
+  https://github.com/Ableton/link
+
+Asio
+  Copyright (c) 2003-2026 Christopher M. Kohlhoff
+  Boost Software License 1.0: BSL-1.0.txt
+  https://github.com/chriskohlhoff/asio
+
+AndroidX, Jetpack Compose, Material icons, Kotlin and kotlinx.serialization
+  Copyright The Android Open Source Project, Google LLC and JetBrains s.r.o.
+  Apache License 2.0: Apache-2.0.txt
+
+Inter typeface
+  Copyright 2020 The Inter Project Authors
+  SIL Open Font License 1.1: inter-OFL.txt

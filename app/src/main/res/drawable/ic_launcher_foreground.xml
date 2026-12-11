@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Edge elements (faint background matrix) -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.1"
+        android:pathData="M12,8h84v2H12z M24,16h32v1H24z M80,88h16v2H80z M8,96h92v1H8z"/>
+
+    <!-- Main Scanning Playhead -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.95"
+        android:pathData="M36,0h1.5v108H36z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.3"
+        android:pathData="M37.5,0h0.5v108h-0.5z"/>
+
+    <!-- Horizontal Data Arrays -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.8"
+        android:pathData="M42,32h40v2H42z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.3"
+        android:pathData="M42,35h28v2H42z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.9"
+        android:pathData="M74,35h8v2h-8z"/>
+
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.5"
+        android:pathData="M24,40h10v1.5H24z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.7"
+        android:pathData="M42,40h20v1.5H42z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.2"
+        android:pathData="M66,40h16v1.5H66z"/>
+
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.9"
+        android:pathData="M42,44h36v4H42z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.4"
+        android:pathData="M80,44h4v4h-4z"/>
+
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.6"
+        android:pathData="M42,50h8v1.5H42z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.1"
+        android:pathData="M54,50h28v1.5H54z"/>
+
+    <!-- Kollatz Vertical Spikes -->
+    <!-- Spike 1: 3n+1 Ascent -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.85"
+        android:pathData="M48,24h1.5v44H48z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.2"
+        android:pathData="M50,24h0.5v44h-0.5z"/>
+
+    <!-- Spike 2: Minor drop -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.6"
+        android:pathData="M58,38h1.5v20H58z"/>
+
+    <!-- Spike 3: Massive 3n+1 Leap -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.75"
+        android:pathData="M66,16h2v64h-2z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.4"
+        android:pathData="M68,20h0.5v40h-0.5z"/>
+
+    <!-- The 4-2-1 Collapse (translated +10x, -2y) -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.8"
+        android:pathData="M78,56h2v16h-2z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.9"
+        android:pathData="M78,54h2v1h-2z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.6"
+        android:pathData="M82,64h2v8h-2z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.4"
+        android:pathData="M86,68h2v4h-2z"/>
+
+    <!-- Micro-data Glitch Fragments -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.8"
+        android:pathData="M28,60h4v1h-4z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="1.0"
+        android:pathData="M36,24h1.5v4H36z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.3"
+        android:pathData="M42,72h12v2H42z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.9"
+        android:pathData="M56,72h2v2h-2z"/>
+
+    <!-- Geometric brackets -->
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.7"
+        android:pathData="M22,22h8v0.5h-8z M22,23h4v0.5h-4z"/>
+    <path android:fillColor="#FFFFFF" android:fillAlpha="0.4"
+        android:pathData="M78,85.5h8v0.5h-8z M82,85h4v0.5h-4z"/>
+</vector>

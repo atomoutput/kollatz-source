@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- The fixed frame (ui/panel), the whole interface. See docs/redesign-2026-11-14. -->
+    <string name="frame_ring_state">track %1$d, length %2$d</string>
+    <string name="frame_later">%1$s is built in a later stage</string>
+    <string name="frame_pick_step">tap or hold a step on the ring</string>
+    <string name="frame_not_built">not built yet</string>
+    <string name="frame_track_bank">tracks %1$d to %2$d</string>
+    <string name="frame_hold_to_confirm">hold to confirm</string>
+    <string name="frame_no_sliders">no cc sliders on this track</string>
+    <string name="frame_offspring_changed">%1$d %% changed</string>
+    <string name="frame_name_save_preset">save preset</string>
+    <string name="frame_name_save_sound">save sound</string>
+    <string name="frame_name_save_kit">save kit</string>
+    <string name="frame_name_scene">rename scene</string>
+    <string name="frame_name_slider">name slider</string>
+    <string name="frame_name_done">save</string>
+    <string name="frame_name_replace">replace</string>
+    <!-- Lowercase like every word in the frame. -->
+    <string name="frame_name_cancel" tools:ignore="ButtonCase">cancel</string>
+    <string name="frame_name_replaces">replaces %1$s</string>
+    <string name="frame_step">step %1$02d</string>
+    <string name="frame_scene_live">live</string>
+    <string name="frame_random_protect">tap a track to keep breeding and project-wide random off it</string>
+    <string name="frame_random_kept">kept</string>
+    <string name="frame_scene_chain">chain %1$d/%2$d</string>
+    <string name="frame_choose_row">choose one in the list first</string>
+    <string name="frame_unsaved">unsaved</string>
+    <string name="frame_untitled">untitled</string>
+    <string name="frame_open_track">track %1$d</string>
+    <string name="frame_open_track_named">track %1$d · %2$s</string>
+    <string name="frame_open_kit">%1$s · every track</string>
+    <string name="frame_library_empty_presets">nothing saved yet. save keeps this project under a name; export writes it to a file as it is.</string>
+    <string name="frame_library_empty_sounds">no sounds yet. save keeps the chosen track\'s sound; export writes it to a file as it is.</string>
+    <string name="frame_library_empty_kits">no kits yet. save keeps every track\'s sound together; export writes them to a file as they are.</string>
+    <string name="map_nothing">nothing on this track for it to move</string>
+    <string name="map_used_by">also moved by %1$s</string>
+    <!-- setup › link. Ableton's guidelines ask for the name in full, capitalised like this, and
+         for its state to read enabled or disabled; everything else is lowercase like the frame. -->
+    <!-- setup › app: the notices the GNU GPL asks every interactive interface to show. -->
+    <string name="app_notice">© 2026 AtomOutput. free software under the GNU General Public License, version 3 or later, with no warranty: you may share and change it under its terms, which are with the source.</string>
+    <string name="app_includes">includes Ableton Link (© Ableton AG, GPL 2 or later), Asio (Boost licence), AndroidX and Kotlin (Apache 2.0) and the Inter typeface (OFL). their licences are with the source and in the app.</string>
+    <string name="link_name" translatable="false">Ableton Link</string>
+    <string name="link_enabled">enabled</string>
+    <string name="link_disabled">disabled</string>
+    <string name="link_about">keeps the tempo and the bar in step with other apps on the same network. enable it here and in the other app.</string>
+    <string name="link_alone">no other app yet. apps on this network join when they enable Ableton Link too.</string>
+    <string name="link_unavailable">Ableton Link could not start on this device.</string>
+    <string name="link_ms">%1$d ms</string>
+</resources>
